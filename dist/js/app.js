@@ -107,7 +107,7 @@
   function renderReport(items){const el=$('model-analysis');el.replaceChildren();const title=document.createElement('b');title.textContent='✧ KAGEN ASSIST';el.append(title);for(const item of items){const p=document.createElement('p');p.className=item.level||'';p.textContent=(item.level==='review'?'要確認 · ':item.level==='error'?'確認 · ':'✓ ')+item.text;el.append(p);}const foot=document.createElement('small');foot.textContent='端末内の分類AI＋構造解析。動きはプレビューで確認できます。';el.append(foot);}
   function buildMotionMapping(motions={}){const root=$('motion-mapping');root.replaceChildren();for(const state of STATES){const label=document.createElement('label');label.textContent=STATE_NAMES[state];const select=document.createElement('select');select.dataset.motion=state;const auto=document.createElement('option');auto.value='';auto.textContent='自動 / 基本モーション';select.append(auto);for(const name of editorClips){const o=document.createElement('option');o.value=name;o.textContent=name;select.append(o);}select.value=motions[state]||'';select.addEventListener('change',schedulePreview);label.append(select);root.append(label);}}
   function simpleObject(){
-    const value={name:$('char-name').value,health:Number($('char-health').value),speed:Number($('char-speed').value),power:Number($('char-power').value),height:Number($('char-height').value),rotation:Number($('char-rotation').value),effect:$('effect-preset').value,effectColor:$('effect-color').value};
+    const value={name:$('char-name').value,health:Number($('char-health').value),speed:Number($('char-speed').value),power:Number($('char-power').value),height:Number($('char-height').value),rotation:Number($('char-rotation').value),effect:$('effect-preset').value,effectColor:$('effect-color').value,jump:editorCharacter?.stats?.jump||850,defense:editorCharacter?.stats?.defense||1};
     for(const kind of ['light','heavy','special','super']){const move=editorCharacter?.moves?.[kind]||{};value[kind+'Name']=move.name||'';value[kind+'Damage']=move.damage||0;}
     return value;
   }
@@ -244,7 +244,7 @@
       try{
         const code=JSON.parse($('simple-code').value);if(!code||typeof code!=='object'||Array.isArray(code))throw new Error('設定はJSONオブジェクトで指定してください。');
         const moveKeys=['light','heavy','special','super'].flatMap(kind=>[kind+'Name',kind+'Damage']);
-        for(const key of Object.keys(code))if(!map[key]&&!moveKeys.includes(key))throw new Error('未対応の項目「'+key+'」があります。');
+        for(const key of Object.keys(code))if(!map[key]&&!moveKeys.includes(key)&&!['jump','defense'].includes(key))throw new Error('未対応の項目「'+key+'」があります。');
         for(const [key,id]of Object.entries(map))if(code[key]!==undefined){
           if(['name','effect','effectColor'].includes(key)){if(typeof code[key]!=='string')throw new Error(key+'は文字列で指定してください。');}
           else if(typeof code[key]!=='number'||!Number.isFinite(code[key]))throw new Error(key+'は数値で指定してください。');
@@ -252,12 +252,12 @@
           if(key==='effectColor'&&!/^#[0-9a-f]{6}$/i.test(code[key]))throw new Error('effectColorは#と6桁の16進数で指定してください。');
           $(id).value=String(code[key]);
         }
-        const candidate=buildEditorCharacter();candidate.moves=clone(oldMoves);
+        const candidate=buildEditorCharacter();candidate.moves=clone(oldMoves);for(const key of ['jump','defense'])if(code[key]!==undefined){if(typeof code[key]!=='number'||!Number.isFinite(code[key]))throw new Error(key+'は数値で指定してください。');candidate.stats[key]=code[key];}
         for(const kind of ['light','heavy','special','super']){
           if(code[kind+'Name']!==undefined){if(typeof code[kind+'Name']!=='string')throw new Error(kind+'Nameは文字列で指定してください。');candidate.moves[kind].name=code[kind+'Name'];}
           if(code[kind+'Damage']!==undefined){if(typeof code[kind+'Damage']!=='number')throw new Error(kind+'Damageは数値で指定してください。');candidate.moves[kind].damage=code[kind+'Damage'];}
         }
-        const checked=K.Content.validateCharacter(candidate);editorCharacter.moves=clone(checked.moves);editorEffects=clone(checked.effects||{});syncSimpleCode();refreshEditorPreview();$('character-error').hidden=true;showToast('技と設定を反映しました。プレビューで確認してください。');
+        const checked=K.Content.validateCharacter(candidate);editorCharacter.moves=clone(checked.moves);editorCharacter.stats=clone(checked.stats);editorEffects=clone(checked.effects||{});syncSimpleCode();refreshEditorPreview();$('character-error').hidden=true;showToast('技と設定を反映しました。プレビューで確認してください。');
       }catch(e){for(const [id,value]of Object.entries(before))$(id).value=value;editorEffects=oldEffects;editorCharacter.moves=oldMoves;reportError('character-error',e);}
     });
     $('stage-file').addEventListener('change',e=>importStageImage(e.target.files[0]));

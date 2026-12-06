@@ -191,7 +191,7 @@ GLB v2、25MiB以下、テクスチャとバッファをすべて埋め込んだ
 
 ## 検証
 
-ソース一式でNode.js 24とPython 3を使い、以下を実行します。npmの追加依存関係はありません。
+ソース一式でNode.js 24とPython 3を使い、以下を実行します。通常の検証とゲーム実行にnpm依存のインストールは不要です。GLB描画モジュールを変更して再生成する場合は、`npm install` の後に `npm run build:models` を実行します（Three.js 0.180.0 / esbuild 0.25.11）。
 
 ```sh
 npm run check
@@ -209,9 +209,15 @@ ZIPは `dist/downloads/KAGEN-v1.0.0.zip` に生成されます。`package.json` 
 
 `main` へpushすると、`Publish KAGEN` ワークフローが構文チェック・自動テスト・ZIP生成を行い、成果物をGitHub Pagesへ公開します。Actions画面の `Run workflow` から手動で再実行することもできます。
 
-初回のみ、リポジトリの `Settings > Pages > Build and deployment > Source` が **GitHub Actions** に設定されている必要があります。リポジトリのActionsが許可され、`github-pages` 環境の保護ルールが実行を許可することも必要です。
+Pagesが有効で、リポジトリのActionsが許可され、`github-pages` 環境の保護ルールが実行を許可する必要があります。`Settings > Pages > Build and deployment > Source` は **GitHub Actions** を推奨します。既存の **main / root** からの公開が残っている場合も、以下の待ち合わせで本体の公開順を調整します。
 
-ワークフローには `contents: read`、`pages: write`、`id-token: write` を設定しています。[公式deploy-pagesの要件](https://github.com/actions/deploy-pages#security-considerations)に従い、アップロードした `dist/` の成果物を専用のデプロイジョブから公開します。
+ワークフローには `contents: read`、`actions: read`、`pages: write`、`id-token: write` を設定しています。[公式deploy-pagesの要件](https://github.com/actions/deploy-pages#security-considerations)に従い、アップロードした `dist/` の成果物を専用のデプロイジョブから公開します。
+
+### 従来のPages公開との待ち合わせ
+
+main / root公開が残っていると、GitHub標準の `pages build and deployment` も同じpushで起動します。こちらが後から完了すると、ゲームの公開内容がリポジトリ直下のREADME表示で上書きされるため、KAGENのデプロイ直前に同じコミットの標準Pages処理を確認します。
+
+標準Pages処理が見つかった場合は、すべての処理が完了してから `dist/` のゲームを最後に公開します。見つからない場合は検出のため10秒以上待ち、通常のActions公開へ進みます。3秒間隔で最大6分待ち、未完了やAPI確認エラーの場合は公開を停止します。標準処理の完了後にワークフローを再実行できます。この確認に `actions: read` を使用し、追加の秘密情報や管理者トークンは使用しません。
 
 未設定のPagesを `configure-pages` の `enablement: true` で自動的に初回有効化するには、通常の `GITHUB_TOKEN` 以外の権限付きトークンが必要です。このリポジトリのワークフローは追加の秘密情報を要求せず、Pagesが有効になっている状態で動作します。権限条件は[公式configure-pagesのaction.yml](https://github.com/actions/configure-pages/blob/main/action.yml)を参照してください。ワークフローファイルの追加だけで、まだ無効なPagesが有効になったとは判断しないでください。
 
