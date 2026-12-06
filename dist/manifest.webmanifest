@@ -1,0 +1,1 @@
+{"name":"KAGEN","short_name":"KAGEN","description":"自分だけの対戦空間をつくるブラウザ格闘ゲーム","lang":"ja","start_url":"./","scope":"./","display":"standalone","background_color":"#101819","theme_color":"#101819","icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},{"src":"assets/apple-touch-icon.png","sizes":"180x180","type":"image/png"}]}

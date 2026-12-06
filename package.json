@@ -1,0 +1,16 @@
+{
+  "name": "kagen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KAGEN original extensible browser fighting game",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "check": "node --check dist/js/app.js && node --check dist/js/engine.js && node --check dist/js/content.js && node --check dist/js/renderer.js && node --check dist/js/model-renderer.js && node --check dist/js/import-assistant.js",
+    "package": "python3 scripts/package.py",
+    "build:models": "esbuild model-source.js --bundle --format=iife --minify --target=es2020 --legal-comments=eof --outfile=dist/js/model-renderer.js"
+  },
+  "devDependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.25.11"
+  }
+}

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a1b">
+  <meta name="description" content="KAGENの操作方法と、キャラクター・ステージを追加するための専用パッケージ制作ガイド。">
+  <title>操作と追加データのガイド | KAGEN</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101718;--panel:#172122;--border:#31423f;--text:#eef2e8;--muted:#a6b7ad;--accent:#c5f564}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}a{color:var(--accent);text-underline-offset:5px}header{border-bottom:1px solid var(--border);padding:22px max(24px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;gap:24px;align-items:center}.logo{font-size:30px;font-weight:900;font-style:italic;letter-spacing:-2px;text-decoration:none;color:var(--text)}.back{font-size:14px}main{max-width:1080px;margin:auto;padding:64px 24px 80px}.eyebrow{color:var(--accent);font:700 13px/1.5 ui-monospace,monospace;letter-spacing:2px}h1{font-size:clamp(30px,5vw,52px);line-height:1.3;letter-spacing:-1.5px;margin:16px 0 22px}h2{font-size:26px;line-height:1.5;margin:0 0 20px}h3{font-size:19px;margin:30px 0 12px}p{margin:0 0 18px}.lead{font-size:18px;color:var(--muted);max-width:760px}.contents{display:flex;gap:12px 24px;flex-wrap:wrap;margin:32px 0 56px}.contents a{font-size:14px}section{padding:36px 0;border-top:1px solid var(--border);scroll-margin-top:24px}.note{border-left:3px solid var(--accent);background:var(--panel);padding:18px 22px;margin:24px 0}.note p:last-child{margin:0}code{font:14px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d5efaa;background:#1b2b26;padding:2px 6px;border-radius:4px}pre{overflow:auto;background:#0b1112;border:1px solid var(--border);padding:22px;border-radius:12px;margin:20px 0;tab-size:2}pre code{background:none;padding:0;color:#d7e4d6}table{width:100%;border-collapse:collapse;margin:18px 0 24px}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}th{font-size:14px;color:var(--muted);background:var(--panel)}.table-scroll{overflow:auto}ul,ol{padding-left:25px}li{margin:7px 0}.downloads{display:flex;flex-wrap:wrap;gap:12px}.download{display:inline-block;background:var(--accent);color:#17210e;text-decoration:none;padding:11px 18px;font-weight:700;border-radius:7px}.muted{color:var(--muted)}footer{padding:22px 24px;text-align:center;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}:focus-visible{outline:3px solid var(--accent);outline-offset:5px}@media(max-width:600px){main{padding-top:36px}header{padding:16px 20px}h2{font-size:23px}td,th{padding:10px 8px}pre{padding:16px}.note{padding:16px}.lead{font-size:16px}}
+  </style>
+</head>
+<body>
+  <header><a class="logo" href="./index.html">KAGEN</a><a class="back" href="./index.html">ゲームに戻る</a></header>
+  <main>
+    <div class="eyebrow">KAGEN / PLAYER &amp; CREATOR GUIDE</div>
+    <h1>遊ぶ。作る。<br>ファイターを増やす。</h1>
+    <p class="lead">KAGENは、追加データでキャラクターとステージを増やせるブラウザ格闘ゲームです。CPUと戦う、技を練習する、同じキーボードで対戦する。まずはGRID ZEROから始めてください。</p>
+    <nav class="contents" aria-label="ガイドの目次"><a href="#play">操作方法</a><a href="#add">かんたん導入</a><a href="#models">GLBモデル</a><a href="#effects">技のエフェクト</a><a href="#character">詳細なデータ形式</a><a href="#sprites">スプライト</a><a href="#stage">ステージ</a><a href="#backup">バックアップ</a></nav>
+
+    <section id="play">
+      <h2>操作方法</h2>
+      <p>CPU対戦ではCPUの強さを選べます。トレーニングでは時間制限がなく、体力が自動で回復します。ローカル対戦は同じ端末のキーボードを2人で使うモードです。</p>
+      <div class="table-scroll"><table><thead><tr><th>操作</th><th>1P</th><th>2P・ローカル対戦</th></tr></thead><tbody>
+        <tr><td>左右移動</td><td><code>A</code> / <code>D</code></td><td>左右カーソルキー</td></tr>
+        <tr><td>ジャンプ</td><td><code>W</code></td><td>上カーソルキー</td></tr>
+        <tr><td>しゃがむ</td><td><code>S</code></td><td>下カーソルキー</td></tr>
+        <tr><td>弱攻撃</td><td><code>J</code></td><td>テンキー <code>1</code></td></tr>
+        <tr><td>強攻撃</td><td><code>K</code></td><td>テンキー <code>2</code></td></tr>
+        <tr><td>必殺技</td><td><code>L</code></td><td>テンキー <code>3</code></td></tr>
+        <tr><td>超必殺技</td><td><code>I</code></td><td>テンキー <code>5</code></td></tr>
+        <tr><td>ガード</td><td><code>H</code></td><td>テンキー <code>0</code></td></tr>
+      </tbody></table></div>
+      <p>攻撃はボタンを一度離してから押すと、次の技が出ます。超必殺技はパワーゲージが満タンのときに使えます。スマートフォン・タブレットでは画面の方向・攻撃ボタンを使用してください。</p>
+      <p class="muted">2Pはテンキー付きキーボードを推奨します。キーボードによっては同時に押せるキー数に制限があります。</p>
+    </section>
+
+    <section id="add">
+      <h2>GLBとPNGで、かんたん導入</h2>
+      <h3>キャラクター：GLBモデルを選ぶ</h3>
+      <ol>
+        <li>キャラクターの追加画面で<code>.glb</code>ファイルを選択します。</li>
+        <li>名前、体力、攻撃力、サイズなどを設定します。</li>
+        <li>プレビューで向き・大きさ・動きを確認して保存します。</li>
+      </ol>
+      <p>GLB本体の形状と材質を読み込み、共通の格闘システムで操作できます。埋め込みモーションがある場合は動作へ割り当てられます。骨格や動作が不足する標準的な人型モデルには、自動補助も使用できます。</p>
+      <h3>ステージ：PNG画像を選ぶ</h3>
+      <p>ステージの追加画面でPNGを1枚選び、名前を付けて保存します。対戦の背景としてすぐに選べます。16:9の画像を推奨し、1280×720pxが基準です。</p>
+      <h3>超簡単プログラミング</h3>
+      <p>名前や数字をJSONに書くだけで、キャラクターの設定をまとめて変更できます。これは設定データを編集する機能です。JavaScriptや任意のプログラムは実行しません。</p>
+      <pre><code>{
+  "name": "MY FIGHTER",
+  "health": 1000,
+  "speed": 310,
+  "jump": 850,
+  "power": 1,
+  "specialName": "波動撃",
+  "specialDamage": 76,
+  "effect": "flame",
+  "effectColor": "#ff8844",
+  "rotation": 0
+}</code></pre>
+      <p>詳細な編集・配布には<code>.kagen.json</code>パッケージを使えます。以下は画像なしで試せる軽量なサンプルです。</p>
+      <div class="downloads"><a class="download" href="./examples/azure.kagen.json" download>AZUREをダウンロード</a><a class="download" href="./examples/midnight.kagen.json" download>MIDNIGHTをダウンロード</a></div>
+      <div class="note"><p>同じ<code>id</code>を持つ追加データを読み込むと、そのデータを更新します。初期キャラクターの<code>ren</code>・<code>shion</code>、初期ステージの<code>training-grid</code>は上書きできません。</p></div>
+      <p>GLBのほか、詳細なJSON編集では1枚画像やスプライトシートを使う2Dファイターも制作できます。</p>
+    </section>
+
+    <section id="models">
+      <h2>GLBモデルのサイズと動き</h2>
+      <p>モデルの元の形状を読み込み、ゲーム内の高さに合わせて表示します。高さは120〜360、標準は220です。これはゲーム座標のピクセル相当の数値です。例えば140なら小柄、220なら標準、300なら大型になります。左右の向きが違う場合は回転角を調整してください。</p>
+      <h3>埋め込みモーションを使う</h3>
+      <p>GLB内のモーション名を待機・移動・ジャンプ・攻撃などへ割り当てます。自動補助はクリップ名やモデルの構造を端末内で解析します。自動で適切に割り当てられなかった動作は、モーション名を指定して調整できます。</p>
+      <h3>骨格やモーションがない場合</h3>
+      <p>自動骨格・自動モーションを有効にすると、標準的な人型へ簡易的な骨格と動作を補います。手足が見分けやすいTポーズ・Aポーズのモデルに適しています。非人型、腕を組んだ姿勢、大きな装飾や特殊な体型では正しく曲がらない場合があります。プレビューを確認し、必要に応じて補助を切るか、骨格を設定したGLBを使用してください。</p>
+      <p>元のGLBデータは保持します。自動補助はすべてのモデルへ精密なリギングを保証する機能ではありません。補助が難しい形状では、全体の移動や傾きによる動作に切り替わる場合があります。</p>
+      <h3>詳細JSONでの指定</h3>
+      <pre><code>"model": {
+  "data": "data:model/gltf-binary;base64,…",
+  "height": 220,
+  "scale": 1,
+  "rotation": 0,
+  "autoRig": true,
+  "autoMotion": true,
+  "motions": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "light": "Punch"
+  }
+}</code></pre>
+      <p><code>motions</code>にはGLB内に実在するクリップ名を指定します。未指定なら自動補助の設定を使用します。<code>scale</code>は0.4〜2、<code>rotation</code>は−180〜180度です。モデル本体は25MB以下で、テクスチャ・バッファをすべて埋め込んだGLB v2を使用してください。</p>
+      <p class="muted">Draco・Meshopt・KTX2圧縮には対応していません。外部ファイル参照を外し、圧縮なしのGLBとして書き出してください。画像や形状から独自の必殺技の判定が自動生成されるわけではなく、攻撃判定には本体のルールを使います。</p>
+    </section>
+
+    <section id="effects">
+      <h2>技のエフェクトも差し替える</h2>
+      <p>エネルギー・炎・雷・斬撃のプリセットを選び、色を変えるだけで技の見た目を変更できます。透明PNG・WebPを読み込んで、独自のエフェクトを使用することもできます。</p>
+      <p>連番画像を1枚に並べたスプライトシートの場合は、列数・行数・FPSを設定してください。左上から右へ、次の行へと再生します。1枚画像なら列数と行数を1にします。</p>
+      <pre><code>"effects": {
+  "special": {
+    "preset": "flame",
+    "color": "#ff8844",
+    "image": "data:image/png;base64,…",
+    "columns": 4,
+    "rows": 2,
+    "fps": 24,
+    "scale": 1
+  },
+  "super": { "preset": "electric", "color": "#9de8ff", "scale": 1.5 },
+  "hit": { "preset": "slash", "color": "#ffffff" }
+}</code></pre>
+      <p><code>special</code>は必殺技、<code>super</code>は超必殺技、<code>hit</code>は命中時のエフェクトです。画像を指定しない場合はプリセットを使用します。画像の幅は列数、高さは行数で割り切れる必要があります。列・行はそれぞれ1〜16、FPSは1〜60、倍率は0.25〜3です。</p>
+      <p>エフェクト画像は1枚8MB以下です。エフェクトの見た目の大きさと攻撃判定・ダメージは別の設定です。</p>
+    </section>
+
+    <section id="character">
+      <h2>キャラクターパッケージ</h2>
+      <p>UTF-8のJSONファイルとして保存します。以下は読み込み可能な最小構成です。省略した能力や技には基本値が入ります。</p>
+      <pre><code>{
+  "format": "kagen",
+  "version": 1,
+  "type": "character",
+  "character": {
+    "id": "my-fighter",
+    "name": "MY FIGHTER",
+    "label": "マイファイター",
+    "style": "striker",
+    "colors": {
+      "primary": "#68bbff",
+      "secondary": "#e7f0fa",
+      "accent": "#9ce7ff",
+      "skin": "#cda284"
+    },
+    "stats": {
+      "health": 1000,
+      "speed": 310,
+      "jump": 850,
+      "power": 1,
+      "defense": 1
+    }
+  }
+}</code></pre>
+      <div class="table-scroll"><table><thead><tr><th>項目</th><th>意味・設定範囲</th></tr></thead><tbody>
+        <tr><td><code>id</code></td><td>英小文字から始まる1〜64文字。英小文字・数字・ハイフンを使用。</td></tr>
+        <tr><td><code>name</code> / <code>label</code></td><td>表示名・日本語名など。nameは40文字、labelは64文字まで。</td></tr>
+        <tr><td><code>style</code></td><td>内蔵描画の体型・構え。<code>striker</code>または<code>boxer</code>。</td></tr>
+        <tr><td><code>health</code></td><td>最大体力。300〜5000。</td></tr>
+        <tr><td><code>speed</code></td><td>移動速度。120〜520。</td></tr>
+        <tr><td><code>jump</code></td><td>ジャンプの初速。480〜1100。</td></tr>
+        <tr><td><code>power</code></td><td>攻撃力倍率。0.3〜2。</td></tr>
+        <tr><td><code>defense</code></td><td>防御倍率。0.5〜2。</td></tr>
+      </tbody></table></div>
+      <h3>技の調整</h3>
+      <p><code>character.moves</code>に<code>light</code>・<code>heavy</code>・<code>special</code>・<code>super</code>を指定できます。変更する技だけ記述しても構いません。次の例では弱攻撃を調整します。</p>
+      <pre><code>"moves": {
+  "light": {
+    "name": "蒼打",
+    "damage": 46,
+    "startup": 0.07,
+    "active": 0.10,
+    "recovery": 0.18,
+    "reach": 100,
+    "knockback": 120
+  }
+}</code></pre>
+      <p><code>startup</code>は発生までの時間、<code>active</code>は攻撃判定の時間、<code>recovery</code>は硬直時間です。いずれも秒で指定します。<code>reach</code>は近接攻撃のリーチ、または気弾が進む距離です。<code>knockback</code>は吹き飛ばす強さです。必殺技・超必殺技は本体の気弾攻撃を使用します。</p>
+      <p class="muted">設定範囲：damage 1〜400、startup 0.035〜1.5秒、active 0.035〜1秒、recovery 0.07〜1.5秒、reachは近接40〜320・気弾40〜1400、knockback 0〜900。</p>
+    </section>
+
+    <section id="sprites">
+      <h2>画像とアニメーション</h2>
+      <h3>1枚のキャラクター画像</h3>
+      <p>透明背景のPNG・WebPを推奨します。右向きのキャラクターを配置し、足元を画像下端の中央に合わせます。JPEGも読み込めますが透明部分を持てません。</p>
+      <p><code>character.visual</code>に以下の形式を追加します。<code>image</code>は画像本体を含むbase64 data URLです。例の「…」を含む文字列は説明用なので、実際の画像データに置き換えてください。</p>
+      <pre><code>"visual": {
+  "image": "data:image/png;base64,…",
+  "width": 160,
+  "height": 220
+}</code></pre>
+      <p>width・heightはゲーム内の表示サイズです。1枚画像にはコマ切り替えがないため、移動・攻撃の見た目は本体側の位置変化などで表現されます。</p>
+      <h3>スプライトシート</h3>
+      <p>同じサイズのコマを並べたPNG・WebP・JPEG画像を用意します。コマ番号は左上が0で、左から右へ進み、次の行に続きます。画像の幅・高さはコマの幅・高さで割り切れるようにしてください。</p>
+      <pre><code>"sprites": {
+  "image": "data:image/png;base64,…",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "scale": 1.5,
+  "animations": {
+    "idle": { "frames": [0, 1], "fps": 6, "loop": true },
+    "walk": { "frames": [2, 3, 4, 5], "fps": 10, "loop": true },
+    "light": { "frames": [6, 7, 8], "fps": 15, "loop": false },
+    "hurt": { "frames": [9], "fps": 8, "loop": false }
+  }
+}</code></pre>
+      <p>対応する動作名は<code>idle</code>、<code>walk</code>、<code>jump</code>、<code>crouch</code>、<code>light</code>、<code>heavy</code>、<code>special</code>、<code>super</code>、<code>hurt</code>、<code>guard</code>、<code>ko</code>です。<code>idle</code>は必須です。定義のない動作にはidleが使用されます。</p>
+      <p>fpsは1秒間のコマ数、loopは繰り返しの有無です。スプライト画像は表示用です。画像の輪郭から攻撃判定を自動生成する機能や、自由なプログラムを実行する機能はありません。</p>
+    </section>
+
+    <section id="stage">
+      <h2>ステージパッケージ</h2>
+      <p>色を指定するだけで、トレーニングルームの別バリエーションを作れます。画像を追加するとオリジナル背景のステージになります。</p>
+      <pre><code>{
+  "format": "kagen",
+  "version": 1,
+  "type": "stage",
+  "stage": {
+    "id": "my-stage",
+    "name": "MY STAGE",
+    "label": "オリジナルステージ",
+    "colors": {
+      "background": "#131b31",
+      "grid": "#414f80",
+      "floor": "#1c2541",
+      "accent": "#a4acff"
+    },
+    "visual": { "theme": "training" }
+  }
+}</code></pre>
+      <p>背景画像を使う場合は<code>visual</code>を次の形式に変更します。画像は16:9、1280×720pxを基準にすると合わせやすくなります。対戦の床はゲーム座標の<code>y=576</code>です。</p>
+      <pre><code>"visual": {
+  "theme": "image",
+  "image": "data:image/webp;base64,…"
+}</code></pre>
+      <p>追加ステージは背景と配色を変更します。壁の形状・床の高さ・物理判定は本体の共通ルールを使います。</p>
+    </section>
+
+    <section id="backup">
+      <h2>保存とバックアップ</h2>
+      <p>追加データは使用中のブラウザに保存されます。通常はIndexedDBを使用し、使えない場合はlocalStorageを試します。保存できないときはエラーを表示します。追加データがサーバーや別の端末へ自動同期されることはありません。</p>
+      <p>ブラウザのデータ削除、シークレットモードの終了、別のブラウザへの変更などで追加データを使えなくなる場合があります。制作したデータはバックアップ機能で<code>.kagen.json</code>として書き出してください。</p>
+      <p>バックアップの<code>type</code>は<code>bundle</code>です。<code>characters</code>と<code>stages</code>の配列に追加データをまとめます。復元時は既存データに追加し、同じidだけ更新します。初期データはバックアップに含めません。</p>
+    </section>
+
+    <section id="limits">
+      <h2>このバージョンの対応範囲</h2>
+      <div class="table-scroll"><table><thead><tr><th>項目</th><th>対応</th></tr></thead><tbody>
+        <tr><td>対戦</td><td>CPU対戦、トレーニング、同じ端末でのローカル2人対戦。</td></tr>
+        <tr><td>かんたん導入</td><td>キャラクターはGLB、ステージはPNG、技のエフェクトは透明PNG・WebP。</td></tr>
+        <tr><td>詳細な追加形式</td><td>KAGEN専用のJSONパッケージ、画像、スプライトシート、GLBとエフェクトの埋め込み。</td></tr>
+        <tr><td>画像</td><td>PNG・JPEG・WebPの埋め込みdata URL。1枚8MB以下、各辺8192px以下、合計3355万画素以下。</td></tr>
+        <tr><td>モデル</td><td>GLB v2・25MB以下。高さ120〜360。埋め込みモーション、簡易人型の骨格・動作補助。</td></tr>
+        <tr><td>パッケージ</td><td>通常40MB以下、バックアップ100MB以下。追加データ全体で100MB以内、キャラクター・ステージをそれぞれ100件まで追加。</td></tr>
+        <tr><td>MUGEN用データ</td><td><code>.def</code>・<code>.sff</code>・<code>.cns</code>などは直接読み込めません。KAGEN形式への作り直しが必要です。</td></tr>
+        <tr><td>通信対戦</td><td>ネットワーク対戦には対応していません。</td></tr>
+      </tbody></table></div>
+      <p>KAGENはこの本体に専用データを導入して育てていくゲームです。画像や技の数値を変えるところから、オリジナルの対戦環境を作れます。</p>
+    </section>
+  </main>
+  <footer>KAGEN · Original browser fighting game · Core v1<br>© 2026 KASAI SOLUTIONS</footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "format": "kagen",
+  "version": 1,
+  "type": "stage",
+  "stage": {
+    "id": "midnight-grid",
+    "name": "MIDNIGHT",
+    "label": "ミッドナイト・ルーム",
+    "description": "静かな青と紫に染まる、追加ステージのサンプル。",
+    "colors": { "background": "#131b31", "grid": "#414f80", "floor": "#1c2541", "accent": "#a4acff" },
+    "visual": { "theme": "training" }
+  }
+}

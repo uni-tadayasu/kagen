@@ -1,0 +1,20 @@
+{
+  "format": "kagen",
+  "version": 1,
+  "type": "character",
+  "character": {
+    "id": "azure",
+    "name": "AZURE",
+    "label": "アズール",
+    "description": "追加パッケージのサンプル。軽快な移動と連撃を得意とする青のストライカー。",
+    "style": "striker",
+    "colors": { "primary": "#68bbff", "secondary": "#e7f0fa", "accent": "#9ce7ff", "skin": "#cda284" },
+    "stats": { "health": 950, "speed": 345, "jump": 880, "power": 0.95, "defense": 1 },
+    "moves": {
+      "light": { "name": "蒼打", "damage": 43, "startup": 0.06, "active": 0.1, "recovery": 0.16, "reach": 105, "knockback": 110 },
+      "heavy": { "name": "蒼月脚", "damage": 88, "startup": 0.17, "active": 0.13, "recovery": 0.3, "reach": 150, "knockback": 230 },
+      "special": { "name": "蒼風", "damage": 80, "startup": 0.2, "active": 0.08, "recovery": 0.38, "reach": 1000, "knockback": 210 },
+      "super": { "name": "極・蒼風", "damage": 220, "startup": 0.28, "active": 0.22, "recovery": 0.6, "reach": 1280, "knockback": 460 }
+    }
+  }
+}
